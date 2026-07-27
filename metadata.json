@@ -1,0 +1,6 @@
+{
+  "name": "Project Dunzo",
+  "description": "A real-time logistics network directly connecting customers, local merchants, and delivery partners. Experience frictionless, transparent last-mile fulfillment for on-demand groceries, secure couriers, and bespoke concierge dispatches.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
