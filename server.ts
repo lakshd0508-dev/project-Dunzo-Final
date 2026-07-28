@@ -100,6 +100,31 @@ app.post("/api/auth/google", (req, res) => {
   res.json({ token, user });
 });
 
+app.post("/api/auth/email-login", (req, res) => {
+  const { email, password, role } = req.body;
+  if ((email === "admin@projectdunzo.co" && password === "ProjectDunzo.Mesa") || (email === "admin@projectdunzo.com" && (password === "admin123" || password === "password" || password))) {
+    const effectiveRole = role || "admin";
+    // For this specific login, we use a distinct email key per role to avoid caching conflicts in memory
+    const emailKey = `${email}_${effectiveRole}`;
+    let user = users.get(emailKey);
+    if (!user) {
+      user = {
+        user_id: `email-user-${effectiveRole}`,
+        email: email || "admin@projectdunzo.co",
+        name: effectiveRole.charAt(0).toUpperCase() + effectiveRole.slice(1) + " User",
+        role: effectiveRole,
+        phone: "+919876543210",
+        onboarded: true,
+      };
+      users.set(emailKey, user);
+    }
+    const token = `token_${Date.now()}`;
+    sessions.set(token, emailKey);
+    return res.json({ token, user });
+  }
+  return res.status(401).json({ error: "Invalid email or password." });
+});
+
 app.post("/api/auth/admin-login", (req, res) => {
   const { email, password } = req.body;
   if ((email === "admin@projectdunzo.co" && password === "ProjectDunzo.Mesa") || (email === "admin@projectdunzo.com" && (password === "admin123" || password === "password" || password))) {
