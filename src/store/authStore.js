@@ -182,6 +182,21 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
+  loginWithEmail: async (email, password, role) => {
+    try {
+      const { data } = await api.post("/auth/email-login", { email, password, role });
+      if (data.token) {
+        localStorage.setItem("dz_token", data.token);
+      }
+      const synced = await syncFirestoreUserProfile(data.user);
+      set({ user: synced });
+      return synced;
+    } catch (e) {
+      console.error("Email login error:", e);
+      throw e;
+    }
+  },
+
   logout: async () => {
     try {
       await api.post("/auth/logout");
